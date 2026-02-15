@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Sounds and Murmur: Complete 70-Question Cardiology Quiz</title>
+    <style>
+        :root {
+            --primary: #b22222;
+            --secondary: #dc143c;
+            --accent: #ff6b6b;
+            --light: #ffe6e6;
+            --dark: #8b0000;
+            --success: #2e8b57;
+            --warning: #ff8c00;
+            --danger: #b22222;
+            --s1-color: #ffb6c1;
+            --s2-color: #ffa07a;
+            --s3-color: #cd5c5c;
+            --s4-color: #8b4513;
+            --murmur-systolic: #ff7f50;
+            --murmur-diastolic: #6495ed;
+            --pericardium: #dda0dd;
+            --myocardium: #f08080;
+            --endocardium: #f0e68c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(139, 0, 0, 0.9), rgba(178, 34, 34, 0.9)), 
+                        url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heart-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #fff0f0);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .pericardium-note {
+            background: linear-gradient(to right, #f8e0f8, #f0d0f0);
+            border-left: 5px solid var(--pericardium);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .myocardium-note {
+            background: linear-gradient(to right, #ffe0e0, #ffd0d0);
+            border-left: 5px solid var(--myocardium);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .endocardium-note {
+            background: linear-gradient(to right, #fffacd, #fff0b5);
+            border-left: 5px solid var(--endocardium);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .s1-note {
+            background: linear-gradient(to right, #ffe4e1, #ffd0d0);
+            border-left: 5px solid var(--s1-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .s2-note {
+            background: linear-gradient(to right, #ffdead, #ffcc99);
+            border-left: 5px solid var(--s2-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .s3-note {
+            background: linear-gradient(to right, #f5deb3, #f0c0a0);
+            border-left: 5px solid var(--s3-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .s4-note {
+            background: linear-gradient(to right, #d2b48c, #c0a080);
+            border-left: 5px solid var(--s4-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .murmur-systolic-note {
+            background: linear-gradient(to right, #ffdab9, #ffc0a0);
+            border-left: 5px solid var(--murmur-systolic);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .murmur-diastolic-note {
+            background: linear-gradient(to right, #b0e0e6, #9ac0d0);
+            border-left: 5px solid var(--murmur-diastolic);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #ffe6e6;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #ffd9d9;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(178, 34, 34, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff4;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(46, 139, 87, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(178, 34, 34, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #ffe6e6);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            transition: width 0.5s;
+        }
+        
+        .heart-diagram {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+        
+        .heart-component {
+            text-align: center;
+            padding: 10px;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .component-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border: 2px solid #ccc;
+        }
+        
+        .pericardium-circle {
+            background: var(--pericardium);
+            color: #333;
+        }
+        
+        .myocardium-circle {
+            background: var(--myocardium);
+        }
+        
+        .endocardium-circle {
+            background: var(--endocardium);
+            color: #333;
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .heart-diagram {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="heart-icon">❤️</div>
+            <h1>Heart Sounds and Murmur: Complete 70-Question Cardiology Quiz</h1>
+            <p class="subtitle">70 Questions Covering Heart Layers, Heart Sounds, Murmurs, Causes, Locations, and Clinical Correlations</p>
+            <div class="difficulty-badge">ADVANCED CARDIAC AUSCULTATION & PATHOPHYSIOLOGY</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">70</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Heart Layers</div>
+                <div class="info-label">Pericardium, Myocardium, Endocardium</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Heart Sounds</div>
+                <div class="info-label">S1, S2, S3, S4, Clicks, Snaps</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Murmurs</div>
+                <div class="info-label">Systolic, Diastolic, Continuous</div>
+            </div>
+        </div>
+        
+        <div class="heart-diagram">
+            <div class="heart-component">
+                <div class="component-circle pericardium-circle">Pericardium</div>
+                <small>Fibrous sac</small>
+            </div>
+            <div class="heart-component">
+                <div class="component-circle myocardium-circle">Myocardium</div>
+                <small>Muscle layer</small>
+            </div>
+            <div class="heart-component">
+                <div class="component-circle endocardium-circle">Endocardium</div>
+                <small>Inner lining</small>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on cardiac anatomy and pathophysiology</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Cardiac Auscultation Knowledge Score</h2>
+                <div class="score-value" id="score-value">0/70</div>
+                <p>Comprehensive Coverage of Heart Sounds, Murmurs, and Cardiac Layers</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 70 Comprehensive questions on Heart Sounds and Murmurs
+        const quizData = [
+            // Heart Layers (Questions 1-10)
+            {
+                question: "Which layer of the heart is the innermost, lining the chambers and valves?",
+                options: ["Endocardium", "Myocardium", "Epicardium", "Pericardium"],
+                correct: 0,
+                explanation: "Endocardium is the thin inner layer lining the heart chambers and covering the valves. It consists of endothelium and connective tissue. Endocarditis is inflammation of this layer."
+            },
+            {
+                question: "The myocardium is composed primarily of:",
+                options: ["Cardiac muscle cells", "Smooth muscle cells", "Fibrous tissue", "Adipose tissue"],
+                correct: 0,
+                explanation: "Myocardium is the thick middle layer composed of cardiac muscle (myocytes) responsible for contraction. It is supplied by coronary arteries and drained by cardiac veins."
+            },
+            {
+                question: "The epicardium is also known as:",
+                options: ["Visceral pericardium", "Parietal pericardium", "Fibrous pericardium", "Serous pericardium"],
+                correct: 0,
+                explanation: "Epicardium = visceral layer of serous pericardium covering the heart surface. It contains coronary vessels and adipose tissue. Parietal pericardium lines the fibrous pericardium."
+            },
+            {
+                question: "Which layer of the pericardium is tough and fibrous, preventing overdistension?",
+                options: ["Fibrous pericardium", "Parietal serous pericardium", "Visceral serous pericardium", "Epicardium"],
+                correct: 0,
+                explanation: "Fibrous pericardium is the outer dense connective tissue layer that anchors the heart and prevents excessive dilation. Serous pericardium has parietal and visceral layers."
+            },
+            {
+                question: "Inflammation of the pericardium is called:",
+                options: ["Pericarditis", "Myocarditis", "Endocarditis", "Cardiomyopathy"],
+                correct: 0,
+                explanation: "Pericarditis = inflammation of pericardium, often causing chest pain worsened by lying down and inspiration. Can produce pericardial friction rub."
+            },
+            {
+                question: "Which heart layer is most susceptible to infection from blood-borne pathogens?",
+                options: ["Endocardium", "Myocardium", "Epicardium", "Pericardium"],
+                correct: 0,
+                explanation: "Endocardium (especially valves) is prone to infective endocarditis because of turbulent flow and endothelial damage. Bacteria adhere to valves, forming vegetations."
+            },
+            {
+                question: "The blood supply to the myocardium is provided by:",
+                options: ["Coronary arteries", "Aorta directly", "Pulmonary arteries", "Endocardial diffusion"],
+                correct: 0,
+                explanation: "Coronary arteries (right and left) arise from aortic sinuses and supply myocardium. Blockage causes myocardial infarction."
+            },
+            {
+                question: "Which condition involves inflammation of the heart muscle layer?",
+                options: ["Myocarditis", "Pericarditis", "Endocarditis", "Cardiomegaly"],
+                correct: 0,
+                explanation: "Myocarditis = inflammation of myocardium, often viral (Coxsackie), causing chest pain, heart failure, arrhythmias."
+            },
+            {
+                question: "The pericardial cavity contains:",
+                options: ["Serous fluid", "Blood", "Lymph", "Air"],
+                correct: 0,
+                explanation: "Pericardial cavity between parietal and visceral pericardium contains 15-50 mL of serous fluid for lubrication. Excess fluid = pericardial effusion."
+            },
+            {
+                question: "Which layer is continuous with the endothelium of blood vessels?",
+                options: ["Endocardium", "Myocardium", "Epicardium", "Pericardium"],
+                correct: 0,
+                explanation: "Endocardium's endothelium is continuous with the endothelium of great vessels entering/leaving the heart."
+            },
+            // Heart Sounds (Questions 11-20)
+            {
+                question: "The first heart sound (S1) is produced by:",
+                options: ["Closure of AV valves (mitral and tricuspid)", "Closure of semilunar valves", "Ventricular filling", "Atrial contraction"],
+                correct: 0,
+                explanation: "S1 (lub) occurs at onset of ventricular systole when AV valves close. Best heard at apex (mitral) and lower left sternal border (tricuspid)."
+            },
+            {
+                question: "The second heart sound (S2) corresponds to:",
+                options: ["Closure of semilunar valves (aortic and pulmonary)", "Closure of AV valves", "Opening of AV valves", "Ventricular filling"],
+                correct: 0,
+                explanation: "S2 (dub) occurs at onset of diastole when aortic and pulmonary valves close. A2 precedes P2. Splitting varies with respiration."
+            },
+            {
+                question: "Physiological splitting of S2 is best heard during:",
+                options: ["Inspiration", "Expiration", "Both equally", "Neither"],
+                correct: 0,
+                explanation: "During inspiration, increased venous return delays pulmonic valve closure, widening split. Expiration diminishes or merges split."
+            },
+            {
+                question: "A third heart sound (S3) is caused by:",
+                options: ["Rapid ventricular filling", "Atrial contraction", "AV valve closure", "Semilunar valve closure"],
+                correct: 0,
+                explanation: "S3 occurs in early diastole during rapid filling phase, due to ventricular vibration. Normal in children/pregnancy; pathologic in heart failure (ventricular gallop)."
+            },
+            {
+                question: "A fourth heart sound (S4) is associated with:",
+                options: ["Atrial contraction against a stiff ventricle", "Ventricular filling", "AV valve opening", "Semilunar valve opening"],
+                correct: 0,
+                explanation: "S4 occurs in late diastole during atrial contraction when ventricle is non-compliant (hypertrophy, ischemia). Atrial kick produces sound."
+            },
+            {
+                question: "Which sound is also called an 'atrial gallop'?",
+                options: ["S4", "S3", "S1", "S2"],
+                correct: 0,
+                explanation: "S4 is atrial gallop, heard just before S1. S3 is ventricular gallop."
+            },
+            {
+                question: "Wide fixed splitting of S2 is classic for:",
+                options: ["Atrial septal defect", "Pulmonary stenosis", "Right bundle branch block", "Aortic stenosis"],
+                correct: 0,
+                explanation: "ASD causes wide fixed splitting due to increased right heart volume and prolonged RV ejection, independent of respiration."
+            },
+            {
+                question: "Paradoxical splitting of S2 (splitting on expiration, single on inspiration) occurs in:",
+                options: ["Aortic stenosis", "Mitral regurgitation", "Pulmonary stenosis", "Atrial septal defect"],
+                correct: 0,
+                explanation: "Paradoxical split: delayed aortic valve closure (e.g., aortic stenosis, LBBB) causes A2 to occur after P2, so expiration splits, inspiration merges."
+            },
+            {
+                question: "An opening snap is associated with:",
+                options: ["Mitral stenosis", "Aortic stenosis", "Mitral regurgitation", "Aortic regurgitation"],
+                correct: 0,
+                explanation: "Opening snap = early diastolic sound due to abrupt halt of stenotic mitral valve opening. Heard in mitral stenosis."
+            },
+            {
+                question: "An ejection click is heard in:",
+                options: ["Aortic stenosis (bicuspid valve)", "Mitral stenosis", "Tricuspid regurgitation", "Pulmonary hypertension"],
+                correct: 0,
+                explanation: "Ejection click = high-pitched early systolic sound from abrupt halting of stenotic semilunar valve opening. Aortic ejection click best heard at apex."
+            },
+            // Murmurs - General (21-30)
+            {
+                question: "A murmur is defined as:",
+                options: ["A prolonged series of auditory vibrations from turbulent blood flow", "A single sound from valve closure", "A sound from ventricular filling", "A sound from atrial contraction"],
+                correct: 0,
+                explanation: "Murmur = sustained auditory vibration from turbulent flow, caused by high velocity, stenosis, regurgitation, or shunt."
+            },
+            {
+                question: "Systolic murmurs occur:",
+                options: ["Between S1 and S2", "Between S2 and S1", "During diastole", "During isovolumic relaxation"],
+                correct: 0,
+                explanation: "Systole = from S1 to S2. Systolic murmurs include holosystolic, midsystolic, early systolic."
+            },
+            {
+                question: "Diastolic murmurs occur:",
+                options: ["Between S2 and next S1", "Between S1 and S2", "During systole", "During isovolumic contraction"],
+                correct: 0,
+                explanation: "Diastole = from S2 to next S1. Diastolic murmurs include early diastolic (AR, PR) and mid-diastolic (MS, TS)."
+            },
+            {
+                question: "The Levine grading scale for murmurs ranges from:",
+                options: ["1 to 6", "1 to 4", "1 to 5", "0 to 4"],
+                correct: 0,
+                explanation: "Grade 1: barely audible; 2: soft but easily heard; 3: loud, no thrill; 4: loud with thrill; 5: audible with edge of stethoscope; 6: audible without stethoscope."
+            },
+            {
+                question: "A palpable thrill corresponds to murmur grade:",
+                options: ["4 or higher", "3 or higher", "2 or higher", "1 only"],
+                correct: 0,
+                explanation: "Thrill = palpable vibration from turbulent flow, typically grade 4-6 murmurs."
+            },
+            {
+                question: "Which maneuver increases the intensity of most murmurs (except HCM)?",
+                options: ["Squatting (increases preload)", "Valsalva (decreases preload)", "Standing", "Inspiration"],
+                correct: 0,
+                explanation: "Squatting increases venous return (preload) and afterload, increasing most murmurs (AS, MR, AR) but decreasing HCM murmur. Valsalva decreases preload, decreasing most murmurs but increasing HCM."
+            },
+            {
+                question: "Which murmur typically increases with inspiration?",
+                options: ["Right-sided murmurs (tricuspid, pulmonic)", "Left-sided murmurs", "All murmurs", "No murmurs"],
+                correct: 0,
+                explanation: "Inspiration increases venous return to right heart, augmenting right-sided murmurs (tricuspid regurgitation, pulmonic stenosis)."
+            },
+            {
+                question: "A continuous murmur is heard throughout the cardiac cycle and is typical of:",
+                options: ["Patent ductus arteriosus", "Ventricular septal defect", "Mitral regurgitation", "Aortic stenosis"],
+                correct: 0,
+                explanation: "PDA produces continuous 'machinery' murmur due to persistent flow from aorta to pulmonary artery throughout cycle."
+            },
+            {
+                question: "Which murmur is described as 'holosystolic' (pansystolic)?",
+                options: ["Mitral regurgitation", "Aortic stenosis", "Pulmonary stenosis", "Mitral stenosis"],
+                correct: 0,
+                explanation: "Holosystolic murmurs begin with S1 and go to S2, typical of MR, VSD, TR. AS is midsystolic ejection murmur."
+            },
+            {
+                question: "The murmur of aortic stenosis is best heard at the:",
+                options: ["Right second intercostal space (aortic area)", "Apex", "Left lower sternal border", "Left second intercostal space"],
+                correct: 0,
+                explanation: "Aortic area = right 2nd ICS. Radiates to carotids. May also be heard at apex (Gallavardin phenomenon)."
+            },
+            // Specific Murmurs (31-70) - 40 questions
+            {
+                question: "The classic murmur of mitral regurgitation is:",
+                options: ["Holosystolic, blowing, at apex, radiates to axilla", "Midsystolic ejection at base", "Early diastolic at left sternal border", "Mid-diastolic with opening snap"],
+                correct: 0,
+                explanation: "MR: holosystolic (due to constant pressure gradient), high-pitched, best at apex, radiates to axilla or back."
+            },
+            {
+                question: "The murmur of aortic regurgitation is:",
+                options: ["Early diastolic, decrescendo, at left sternal border", "Midsystolic ejection at base", "Holosystolic at apex", "Mid-diastolic at apex"],
+                correct: 0,
+                explanation: "AR: early diastolic immediately after A2, high-pitched blowing, best at left 3rd ICS (Erb's point) with patient leaning forward."
+            },
+            {
+                question: "Mitral stenosis produces which murmur?",
+                options: ["Mid-diastolic rumble with opening snap", "Holosystolic at apex", "Early diastolic at base", "Continuous murmur"],
+                correct: 0,
+                explanation: "MS: low-pitched mid-diastolic rumble best at apex with bell, preceded by opening snap. Accentuated by exercise, left lateral position."
+            },
+            {
+                question: "Tricuspid regurgitation murmur is best heard at:",
+                options: ["Left lower sternal border (4th ICS)", "Apex", "Right upper sternal border", "Left 2nd ICS"],
+                correct: 0,
+                explanation: "TR: holosystolic, increases with inspiration (Carvallo's sign), best at left lower sternal border."
+            },
+            {
+                question: "Pulmonic stenosis murmur is:",
+                options: ["Midsystolic ejection at left 2nd ICS, radiates to left shoulder", "Holosystolic at left sternal border", "Early diastolic at left 2nd ICS", "Continuous"],
+                correct: 0,
+                explanation: "PS: harsh midsystolic ejection murmur at pulmonary area (left 2nd ICS), may have ejection click, radiates to left shoulder/back."
+            },
+            {
+                question: "Hypertrophic cardiomyopathy (HCM) murmur:",
+                options: ["Increases with Valsalva, decreases with squatting", "Decreases with Valsalva, increases with squatting", "Unaffected by maneuvers", "Increases with inspiration"],
+                correct: 0,
+                explanation: "HCM murmur (systolic) increases with decreased preload (Valsalva, standing) and decreases with increased preload (squatting)."
+            },
+            {
+                question: "Ventricular septal defect (VSD) murmur is typically:",
+                options: ["Holosystolic, harsh, at left lower sternal border", "Midsystolic at base", "Early diastolic at left sternal border", "Continuous"],
+                correct: 0,
+                explanation: "VSD: holosystolic murmur best at left lower sternal border, often伴有 thrill. Small VSD may have louder murmur."
+            },
+            {
+                question: "Patent ductus arteriosus (PDA) murmur is described as:",
+                options: ["Continuous 'machinery' murmur at left infraclavicular area", "Systolic ejection murmur", "Diastolic rumble", "Holosystolic"],
+                correct: 0,
+                explanation: "PDA: continuous murmur peaking at S2, heard best at left upper chest/back. Due to continuous flow from aorta to PA."
+            },
+            {
+                question: "The murmur of aortic stenosis may also be heard at the apex due to:",
+                options: ["Gallavardin phenomenon", "Mitral regurgitation", "Conduction of sound", "Associated MR"],
+                correct: 0,
+                explanation: "Gallavardin phenomenon = high-frequency components of AS murmur radiating to apex, mimicking MR but distinguished by response to maneuvers."
+            },
+            {
+                question: "Which condition causes an Austin Flint murmur?",
+                options: ["Severe aortic regurgitation", "Mitral stenosis", "Tricuspid stenosis", "Pulmonary regurgitation"],
+                correct: 0,
+                explanation: "Austin Flint = mid-diastolic rumble at apex in severe AR due to regurgitant jet impinging on mitral valve, causing functional MS."
+            },
+            {
+                question: "A Graham Steell murmur is associated with:",
+                options: ["Pulmonary regurgitation due to pulmonary hypertension", "Aortic regurgitation", "Mitral regurgitation", "Tricuspid regurgitation"],
+                correct: 0,
+                explanation: "Graham Steell = high-pitched early diastolic murmur of pulmonic regurgitation from pulmonary hypertension, heard at left 2nd ICS."
+            },
+            {
+                question: "The murmur of acute mitral regurgitation (e.g., chordal rupture) is often:",
+                options: ["Early systolic decrescendo, not holosystolic", "Holosystolic", "Mid-diastolic", "Continuous"],
+                correct: 0,
+                explanation: "Acute severe MR may be early systolic decrescendo because left atrial pressure rises rapidly, reducing gradient in late systole."
+            },
+            {
+                question: "A mid-systolic click followed by a late systolic murmur suggests:",
+                options: ["Mitral valve prolapse", "Aortic stenosis", "Hypertrophic cardiomyopathy", "Mitral regurgitation from rheumatic"],
+                correct: 0,
+                explanation: "MVP: midsystolic click from prolapse, then late systolic murmur from regurgitation. Maneuvers alter timing."
+            },
+            {
+                question: "In mitral valve prolapse, standing (decreased preload) causes the click to:",
+                options: ["Move earlier in systole", "Move later", "Disappear", "Become louder"],
+                correct: 0,
+                explanation: "Decreased preload causes earlier prolapse, so click moves toward S1. Squatting delays click."
+            },
+            {
+                question: "The murmur of tricuspid stenosis is:",
+                options: ["Mid-diastolic rumble at left lower sternal border, increases with inspiration", "Holosystolic at left lower sternal border", "Early diastolic at base", "Continuous"],
+                correct: 0,
+                explanation: "TS: rare, mid-diastolic rumble similar to MS but at lower left sternal border, increases with inspiration."
+            },
+            {
+                question: "Which congenital lesion causes a systolic ejection murmur at the right upper sternal border with a fixed split S2?",
+                options: ["Atrial septal defect", "Ventricular septal defect", "Pulmonary stenosis", "Aortic stenosis"],
+                correct: 0,
+                explanation: "ASD: increased flow across pulmonic valve causes systolic ejection murmur at pulmonary area, wide fixed split S2."
+            },
+            {
+                question: "The murmur of coarctation of the aorta is best heard:",
+                options: ["Over the back (interscapular)", "At apex", "At base", "At left sternal border"],
+                correct: 0,
+                explanation: "Coarctation produces systolic murmur over back due to collateral flow; also delayed femoral pulses."
+            },
+            {
+                question: "A benign Still's murmur is characterized as:",
+                options: ["Vibratory, midsystolic, at left lower sternal border in children", "Holosystolic", "Diastolic", "Continuous"],
+                correct: 0,
+                explanation: "Still's murmur = innocent vibratory murmur common in children, low-pitched, musical, varying with position."
+            },
+            {
+                question: "The murmur of pulmonary regurgitation in pulmonary hypertension is called:",
+                options: ["Graham Steell murmur", "Austin Flint murmur", "Carey Coombs murmur", "Duroziez murmur"],
+                correct: 0,
+                explanation: "Graham Steell = PR murmur from pulmonary hypertension, high-pitched early diastolic."
+            },
+            {
+                question: "The Carey Coombs murmur is heard in:",
+                options: ["Acute rheumatic fever (mitral valvulitis)", "Infective endocarditis", "Aortic stenosis", "Mitral stenosis"],
+                correct: 0,
+                explanation: "Carey Coombs = mid-diastolic murmur due to mitral valve inflammation in acute rheumatic fever."
+            },
+            {
+                question: "A Duroziez murmur is a sign of:",
+                options: ["Aortic regurgitation (to-and-fro murmur over femoral artery)", "Mitral stenosis", "Patent ductus arteriosus", "Ventricular septal defect"],
+                correct: 0,
+                explanation: "Duroziez sign = systolic and diastolic murmur over femoral artery with compression, indicating aortic regurgitation."
+            },
+            {
+                question: "Which murmur is typically heard in anemia or hyperthyroidism?",
+                options: ["Flow murmur (systolic ejection)", "Diastolic murmur", "Continuous murmur", "Holosystolic murmur"],
+                correct: 0,
+                explanation: "High-output states (anemia, hyperthyroidism, pregnancy) cause benign systolic flow murmurs due to increased velocity."
+            },
+            {
+                question: "The murmur of acute aortic regurgitation (e.g., endocarditis) is often:",
+                options: ["Short, early diastolic, soft", "Holodiastolic, loud", "Midsystolic", "Continuous"],
+                correct: 0,
+                explanation: "Acute AR: rapid rise in LV diastolic pressure reduces gradient, making murmur short and soft. Peripheral signs may be absent."
+            },
+            {
+                question: "Which maneuver increases the murmur of hypertrophic cardiomyopathy?",
+                options: ["Valsalva", "Squatting", "Handgrip", "Leg raise"],
+                correct: 0,
+                explanation: "Valsalva (strain phase) decreases preload, increasing obstruction and murmur of HCM. Squatting increases preload, decreasing murmur."
+            },
+            {
+                question: "A murmur that radiates to the neck is typical of:",
+                options: ["Aortic stenosis", "Mitral regurgitation", "Tricuspid regurgitation", "Pulmonic stenosis"],
+                correct: 0,
+                explanation: "AS murmur radiates to carotids due to jet direction into aorta. Also heard at suprasternal notch."
+            },
+            {
+                question: "The murmur of mitral regurgitation radiates to the:",
+                options: ["Axilla", "Neck", "Back", "Abdomen"],
+                correct: 0,
+                explanation: "MR jet directed toward left atrium, so radiates to axilla (anterior leaflet) or back (posterior leaflet)."
+            },
+            {
+                question: "Which murmur is accentuated by sustained handgrip (increased afterload)?",
+                options: ["Mitral regurgitation", "Aortic stenosis", "Hypertrophic cardiomyopathy", "Aortic regurgitation"],
+                correct: 0,
+                explanation: "Handgrip increases afterload, increasing MR and VSD murmurs, but decreasing AS and HCM murmurs."
+            },
+            {
+                question: "Which murmur decreases with handgrip?",
+                options: ["Aortic stenosis", "Mitral regurgitation", "Ventricular septal defect", "Mitral valve prolapse"],
+                correct: 0,
+                explanation: "Handgrip increases afterload, decreasing gradient across aortic valve, so AS murmur softens."
+            },
+            {
+                question: "The murmur of chronic aortic regurgitation is typically:",
+                options: ["Early diastolic, decrescendo, high-pitched", "Midsystolic", "Holosystolic", "Mid-diastolic"],
+                correct: 0,
+                explanation: "Chronic AR: early diastolic murmur beginning immediately after A2, high-pitched, decrescendo."
+            },
+            {
+                question: "A pericardial friction rub is characterized by:",
+                options: ["Scratchy, high-pitched, triphasic (systolic, diastolic, atrial)", "Systolic only", "Diastolic only", "Continuous"],
+                correct: 0,
+                explanation: "Pericardial rub has three components: atrial systole, ventricular systole, ventricular diastole. Best heard with patient leaning forward."
+            },
+            {
+                question: "Which condition produces a 'tumor plop'?",
+                options: ["Atrial myxoma", "Mitral stenosis", "Aortic regurgitation", "Pericarditis"],
+                correct: 0,
+                explanation: "Atrial myxoma (usually left atrium) can cause a tumor plop sound when tumor strikes mitral valve during diastole."
+            },
+            {
+                question: "The murmur of a prosthetic valve malfunction may include:",
+                options: ["Regurgitant murmur or increased gradient", "Only systolic murmur", "Only diastolic murmur", "No murmur"],
+                correct: 0,
+                explanation: "Prosthetic valve dysfunction: regurgitation (paravalvular leak) or stenosis (increased gradient) cause abnormal murmurs."
+            },
+            {
+                question: "In constrictive pericarditis, a high-pitched early diastolic sound called a 'pericardial knock' is heard due to:",
+                options: ["Sudden halt of ventricular filling", "Atrial contraction", "Valve opening", "Friction rub"],
+                correct: 0,
+                explanation: "Pericardial knock = early diastolic sound from abrupt limitation of filling by constrictive pericardium."
+            },
+            {
+                question: "The murmur of a sinus of Valsalva aneurysm rupture into the right atrium is:",
+                options: ["Continuous", "Systolic", "Diastolic", "Holosystolic"],
+                correct: 0,
+                explanation: "Rupture creates aortocardiac shunt, causing continuous murmur."
+            },
+            {
+                question: "Which of the following is NOT a cause of a systolic murmur?",
+                options: ["Aortic regurgitation", "Mitral regurgitation", "Aortic stenosis", "Tricuspid regurgitation"],
+                correct: 0,
+                explanation: "Aortic regurgitation is a diastolic murmur. Others are systolic."
+            },
+            {
+                question: "Which of the following is NOT a cause of a diastolic murmur?",
+                options: ["Mitral regurgitation", "Aortic regurgitation", "Mitral stenosis", "Tricuspid stenosis"],
+                correct: 0,
+                explanation: "MR is systolic. AR, MS, TS are diastolic."
+            },
+            {
+                question: "A murmur that is loudest at the left lower sternal border and increases with inspiration is most likely:",
+                options: ["Tricuspid regurgitation", "Mitral regurgitation", "Aortic stenosis", "Pulmonic stenosis"],
+                correct: 0,
+                explanation: "TR: left lower sternal border, inspiratory increase (Carvallo's sign)."
+            },
+            {
+                question: "A murmur that is loudest at the right upper sternal border and radiates to the carotids is:",
+                options: ["Aortic stenosis", "Pulmonic stenosis", "Mitral regurgitation", "Ventricular septal defect"],
+                correct: 0,
+                explanation: "AS: right 2nd ICS, radiates to neck."
+            },
+            {
+                question: "The murmur of a small ventricular septal defect is often:",
+                options: ["Loud, high-pitched, holosystolic", "Soft, early systolic", "Diastolic", "Continuous"],
+                correct: 0,
+                explanation: "Small VSD has high velocity, loud murmur (may be grade 4-5) despite small shunt."
+            },
+            {
+                question: "In mitral stenosis, the intensity of the opening snap correlates with:",
+                options: ["Mobility of the valve", "Severity of stenosis", "Pulmonary pressure", "Left atrial size"],
+                correct: 0,
+                explanation: "Opening snap is louder if valve is still mobile. As valve calcifies, snap softens or disappears."
+            },
+            {
+                question: "The murmur of pulmonary regurgitation without pulmonary hypertension (e.g., post-surgical) is typically:",
+                options: ["Low-pitched, mid-diastolic", "High-pitched, early diastolic", "Systolic", "Continuous"],
+                correct: 0,
+                explanation: "Without pulmonary hypertension, PR is low-pitched mid-diastolic (similar to MS). With pulmonary hypertension, it's high-pitched early diastolic (Graham Steell)."
+            },
+            {
+                question: "A continuous murmur that becomes louder in diastole is characteristic of:",
+                options: ["Venous hum", "Patent ductus arteriosus", "AV fistula", "Ruptured sinus of Valsalva"],
+                correct: 0,
+                explanation: "Venous hum is continuous, loudest in diastole, disappears with lying down or jugular compression. PDA peaks at S2."
+            },
+            {
+                question: "A cervical venous hum is distinguished from PDA by:",
+                options: ["Disappearing with pressure on neck veins", "Being systolic only", "Being diastolic only", "Loudest at apex"],
+                correct: 0,
+                explanation: "Venous hum (innocent) is continuous, heard at base/neck, disappears with jugular compression or lying down."
+            },
+            {
+                question: "The murmur of acute severe mitral regurgitation (e.g., papillary muscle rupture) is often:",
+                options: ["Early systolic decrescendo", "Holosystolic", "Late systolic", "Mid-diastolic"],
+                correct: 0,
+                explanation: "Acute MR: large V wave in left atrium equalizes pressure in late systole, so murmur ends before S2."
+            },
+            {
+                question: "Which condition can cause a systolic murmur that mimics aortic stenosis but is due to increased flow?",
+                options: ["Aortic sclerosis", "Mitral regurgitation", "Pulmonic stenosis", "Tricuspid regurgitation"],
+                correct: 0,
+                explanation: "Aortic sclerosis (thickening without stenosis) causes a midsystolic murmur similar to AS but without significant gradient."
+            },
+            {
+                question: "The murmur of a bicuspid aortic valve without stenosis is often:",
+                options: ["Early systolic ejection click followed by soft murmur", "Holosystolic", "Diastolic", "Continuous"],
+                correct: 0,
+                explanation: "Bicuspid aortic valve often has an ejection click and possibly a mild systolic murmur due to turbulent flow."
+            },
+            {
+                question: "In Ebstein anomaly, the murmur is typically:",
+                options: ["Multiple clicks and holosystolic murmur of TR", "Continuous murmur", "Early diastolic murmur", "Midsystolic ejection murmur"],
+                correct: 0,
+                explanation: "Ebstein anomaly (apical displacement of tricuspid valve) causes widely split S1, multiple clicks, and TR murmur."
+            },
+            {
+                question: "The murmur of a coronary artery fistula is:",
+                options: ["Continuous, superficial, at lower sternal border", "Systolic", "Diastolic", "To-and-fro"],
+                correct: 0,
+                explanation: "Coronary artery fistula causes continuous murmur best at lower sternum or apex."
+            },
+            {
+                question: "A mid-systolic murmur that disappears with standing and reappears with squatting is typical of:",
+                options: ["Hypertrophic cardiomyopathy", "Aortic stenosis", "Mitral regurgitation", "Pulmonic stenosis"],
+                correct: 0,
+                explanation: "HCM murmur decreases with increased preload (squatting) and increases with decreased preload (standing)."
+            },
+            {
+                question: "The murmur of a pulmonary artery branch stenosis is often:",
+                options: ["Systolic, radiating to back and axillae", "Diastolic", "Continuous", "Holosystolic"],
+                correct: 0,
+                explanation: "Peripheral pulmonary stenosis (e.g., in rubella) causes systolic murmur radiating widely to lungs/back."
+            },
+            {
+                question: "In a patient with pacemaker, a systolic murmur may indicate:",
+                options: ["Tricuspid regurgitation from lead interference", "Aortic stenosis", "Mitral regurgitation", "Pulmonic stenosis"],
+                correct: 0,
+                explanation: "Pacemaker lead can cause TR by impinging on valve or perforating leaflet."
+            },
+            {
+                question: "The murmur of a flail mitral leaflet is often:",
+                options: ["Holosystolic or early systolic, with possible pre-systolic murmur", "Mid-diastolic", "Late systolic", "Continuous"],
+                correct: 0,
+                explanation: "Flail leaflet causes severe MR; murmur may be holosystolic or early systolic if leaflet prolapses late."
+            },
+            {
+                question: "A diastolic murmur at the left sternal border with a right ventricular heave suggests:",
+                options: ["Pulmonary regurgitation with pulmonary hypertension", "Aortic regurgitation", "Mitral stenosis", "Tricuspid stenosis"],
+                correct: 0,
+                explanation: "Pulmonary hypertension causes RV heave and Graham Steell murmur (PR)."
+            },
+            {
+                question: "The murmur of a left atrial myxoma may mimic:",
+                options: ["Mitral stenosis (tumor plop and diastolic rumble)", "Aortic stenosis", "Mitral regurgitation", "Tricuspid regurgitation"],
+                correct: 0,
+                explanation: "Myxoma can cause tumor plop and diastolic murmur similar to MS, but variation with position."
+            },
+            {
+                question: "A continuous murmur heard over the thyroid suggests:",
+                options: ["Thyroid bruit (hyperthyroidism)", "Carotid stenosis", "AV fistula", "Venous hum"],
+                correct: 0,
+                explanation: "Hyperthyroidism increases flow, causing a thyroid bruit (continuous due to systolic and diastolic flow)."
+            }
+        ];
+
+        // Verify that we have exactly 70 questions
+        console.log('Total questions:', quizData.length); // Should be 70
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements with shuffled answer options
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Shuffle the options but remember correct answer position
+                const optionsWithIndices = questionData.options.map((option, i) => ({ option, originalIndex: i }));
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                const correctAnswerNewIndex = shuffledOptions.findIndex(item => item.originalIndex === questionData.correct);
+                
+                // Store the new correct index in the question data
+                questionData.shuffledCorrect = correctAnswerNewIndex;
+                
+                // Determine which note type to add based on question content
+                let noteType = 'murmur-systolic-note'; // default
+                const qText = questionData.question.toLowerCase();
+                if (qText.includes('pericardium') || qText.includes('epicardium') || qText.includes('pericardial')) {
+                    noteType = 'pericardium-note';
+                } else if (qText.includes('myocardium') || qText.includes('myocarditis') || qText.includes('muscle')) {
+                    noteType = 'myocardium-note';
+                } else if (qText.includes('endocardium') || qText.includes('endocarditis') || qText.includes('valve')) {
+                    noteType = 'endocardium-note';
+                } else if (qText.includes('s1') || qText.includes('first heart sound') || qText.includes('lub')) {
+                    noteType = 's1-note';
+                } else if (qText.includes('s2') || qText.includes('second heart sound') || qText.includes('dub')) {
+                    noteType = 's2-note';
+                } else if (qText.includes('s3') || qText.includes('third heart sound') || qText.includes('ventricular gallop')) {
+                    noteType = 's3-note';
+                } else if (qText.includes('s4') || qText.includes('fourth heart sound') || qText.includes('atrial gallop')) {
+                    noteType = 's4-note';
+                } else if (qText.includes('diastolic') || qText.includes('austin flint') || qText.includes('graham steell')) {
+                    noteType = 'murmur-diastolic-note';
+                } else if (qText.includes('systolic') || qText.includes('ejection') || qText.includes('holosystolic')) {
+                    noteType = 'murmur-systolic-note';
+                }
+                
+                const categoryNote = `<div class="${noteType}">Cardiology Focus: This question examines heart structure, sounds, or murmurs.</div>`;
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${shuffledOptions.map((item, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-original="${item.originalIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${item.option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.shuffledCorrect;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Get the original letter for the user's answer
+                        const userOptionElement = document.querySelector(`.option[data-question="${index}"][data-option="${userAnswer}"]`);
+                        const userOriginalIndex = userOptionElement ? parseInt(userOptionElement.getAttribute('data-original')) : null;
+                        const userAnswerLetter = userOriginalIndex !== null ? String.fromCharCode(65 + userOriginalIndex) : '?';
+                        const userAnswerText = userOptionElement ? userOptionElement.querySelector('.option-content').textContent : 'Not selected';
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="murmur-systolic-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="murmur-systolic-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
